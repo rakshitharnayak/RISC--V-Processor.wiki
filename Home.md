@@ -3,7 +3,32 @@
 
 ![Copy of riscv_architecture](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/79158b43-60e5-4bd9-8ff2-aaab905b8004)
 
-//explain
+### Fetching Instruction:
+
+* The Program Counter (PC) register holds the address of the instruction to be executed.
+* The instruction is fetched from the instruction memory using the address provided by the PC.
+* The fetched instruction is a 32-bit value labeled as Instr.
+
+### Reading Registers:
+
+* The rs1 field of the instruction (bits Instr[19:15]) specifies a register whose value needs to be read. This value is read from the Register File and placed onto port A1, labeled RD1.
+* Similarly, the rs2 field of the instruction (bits Instr[24:20]) specifies another register whose value needs to be read. This value is read from the Register File and placed onto port A2, labeled RD2.
+
+### Selecting Source B:
+
+* A multiplexer is used to choose the source for the second operand (SrcB) of the ALU operation.
+* If the instruction is an R-type instruction, SrcB is chosen from the register file (RD2 port).
+* If the instruction is a Load or Store instruction, SrcB is chosen from ImmExt (immediate value extended). The choice is controlled by the signal ALUSrc.
+
+### Performing ALU Operation:
+
+* The ALU performs the operation on the values obtained from RD1 and SrcB.
+
+### Selecting Result:
+
+* For R-type instructions, the result of the ALU operation (ALUResult) is written back to the Register File.
+* For Load instructions, the result is obtained from the data read from memory (ReadData).
+* Another multiplexer is used to choose between ALUResult and ReadData, controlled by the signal ResultSrc, and the output is labeled as Result.
 
 # Fetching Instruction
 

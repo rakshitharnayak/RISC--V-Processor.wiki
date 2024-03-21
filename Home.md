@@ -38,7 +38,13 @@ RISC-V consists of defining the following instruction formats: R-type, I-type, S
 
 Ex: ADD X8,X12,X11
 
+hexa format:
+
+       32'h00B60933;   //    0000_0000_1011_0110_0111_0100_0011_0011
+
 ![addinst drawio](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/ecfcb2c5-26a7-4654-98b9-c26de5aa4fa5)
+
+
 
 ## Block Diagram of Main decoder and ALU decoder
 

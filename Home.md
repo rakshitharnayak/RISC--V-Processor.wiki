@@ -177,7 +177,8 @@ assign ALUControl = (ALUOp == 2'b00) ? 3'b000 :
 ## Arithmetic Logic Unit (ALU)
 
 
-![alu_block_diagram_with_flag drawio (1)](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/d938ee29-3bb0-40c1-ae15-ce571e7cdf15)
+![alu_block_diagram_with_flag_few_changes_rak drawio (1) drawio](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/d9386716-930a-4450-a538-ee52d82c9c79)
+
 
 
 ``` C 

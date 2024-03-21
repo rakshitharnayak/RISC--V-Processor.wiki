@@ -18,7 +18,9 @@ jhgh
 
 # Datapath and Control Unit
 
-RISC-V consists of defining the following instruction formats: R-type, I-type, S-Type, B-Type, U-type, and J-type. R-type instructions operate on three registers
+* Datapath designed to support data transfers required by instrutions	
+* Controller causes correct transfers to happen		
+* RISC-V consists of defining the following instruction formats: R-type, I-type, S-Type, B-Type, U-type, and J-type. R-type instructions operate on three registers
 
 ## Data Path for R type Instruction:
 

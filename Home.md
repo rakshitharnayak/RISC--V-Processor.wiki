@@ -5,9 +5,18 @@ Block Diagram:
 
 //explain
 
+# Fetching Instruction
 
+explain about pc and Pc adder and instruction memory - create 3 heading for each topic
 
-# Control Unit
+# Addressing Register File
+
+explain about register file
+
+# Passing Operands to ALU
+jhgh
+
+# Datapath and Control Unit
 
 RISC-V consists of defining the following instruction formats: R-type, I-type, S-Type, B-Type, U-type, and J-type. R-type instructions operate on three registers
 

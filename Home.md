@@ -7,14 +7,60 @@
 
 # Fetching Instruction
 
-explain about pc and Pc adder and instruction memory - create 3 heading for each topic
+## PC
+This is a special register that keeps track of the memory address of the next instruction to be fetched and executed. After each instruction is fetched, the PC is typically incremented to point to the next sequential instruction.
+The PC is an ordinary 32 bit register. Its output PC points to the current instruction. Its input PC_Next indicates the address of the next instruction.
+
+![image](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/0d638c9a-c82d-4fbf-bf7c-477d07e4943e)
+
+```C
+    always @(posedge clk)
+    begin
+        if(~rst)
+            PC <= {32{1'b0}};
+        else
+            PC <= PC_Next;
+    end
+```
+
+## PC Adder
+While theinstruction is being executed, the processor must compute the address of the next instruction, PCNext. Because instructions are 32 bits = 4 bytes, the next instruction is at PC + 4. Figure below shows that datapath uses another adder to increment the PC by 4. The new address is written into the program counter on the next rising edge of the clock
+
+![pc+pcadder drawio](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/7b360bd9-e935-4caf-8f67-aec0253d9b15)
+
+```C
+module PC_Adder (a,b,c);
+
+    input [31:0]a,b;
+    output [31:0]c;
+
+    assign c = a + b;
+    
+endmodule
+
+```
+
+## Instruction memory
+This is where the program's instructions are stored. It's assumed to have fixed contents, meaning the instructions cannot be modified during normal operation. This type of memory is often referred to as read-only memory (ROM). The instruction memory is accessed by providing it with an address (typically from the PC), and it outputs the instruction stored at that address.
+
+The instruction memory behaves like a combinational circuit, meaning it produces an output based solely on its inputs (the address) without the need for a clock signal. This is because the fetching of instructions doesn't involve any internal state changes or sequential logic; it's a direct mapping from addresses to instructions.
+
+![pc drawio (3)](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/13d6ca79-98ea-468e-b91d-a0d1107bed9e)
 
 # Addressing Register File
+The 32-element × 32-bit register file has two read ports and one write port. The read ports take 5-bit address inputs, A1 and A2, each specifying one of 2 = 32 registers as source 5 operands. They read the 32-bit register values onto read data outputs RD1 and RD2, respectively. The write port takes a 5-bit address input, A3; a 32-bit write data input, WD; a write enable input, WE3; and a clock. If the write enable is 1, the register file writes the data into the specified register on the rising edge of the clock. 
 
-explain about register file
+![pc drawio (4)](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/1d4f914a-dee4-4822-8bd4-c196f622a0fb)
+
+![image](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/65f91492-1344-445c-875f-b9f319755138)
+
 
 # Passing Operands to ALU
-jhgh
+
+Two inputs (operands) are sent to the Arithmetic Logic Unit (ALU) for processing, resulting in an output. The ALU performs operations based on instructions, which are **_determined by opcode (bits 0 to 6) and function fields (bits 31 to 25 and bits 14 to 12)_**.
+
+![passingoperands2alu drawio](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/19c92335-f71c-4b12-8bcf-5b4f6da86339)
+
 
 # Datapath and Control Unit
 

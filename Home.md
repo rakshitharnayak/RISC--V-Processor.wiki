@@ -176,7 +176,9 @@ assign ALUControl = (ALUOp == 2'b00) ? 3'b000 :
 
 ## Arithmetic Logic Unit (ALU)
 
-//block diagram of alu and explanation with flags
+
+![alu_block_diagram_with_flag drawio (1)](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/d938ee29-3bb0-40c1-ae15-ce571e7cdf15)
+
 
 ``` C 
     assign {Cout,Sum} = (ALUControl[0] == 1'b0) ? A + B :

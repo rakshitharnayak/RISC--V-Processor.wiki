@@ -33,8 +33,8 @@ RISC-V consists of defining the following instruction formats: R-type, I-type, S
 
  Instruction Format for some of the R-type instructions is shown below:
 
+![RTyPE_inst drawio (1)](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/f4747cd1-96e1-4f05-8cf8-cddd43831a26)
 
-![RTyPE_inst drawio](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/4126e7fe-d42a-4708-9231-0710bdd54630)
 
 Ex: ADD X8,X12,X11
 

@@ -1,5 +1,5 @@
 
-Block Diagram:
+# Block Diagram:
 
 ![Copy of riscv_architecture](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/79158b43-60e5-4bd9-8ff2-aaab905b8004)
 
@@ -56,10 +56,38 @@ All R-type instructions use the same main decoder values; they differ only in th
 
 ![alurtpecontrol drawio](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/7206e6cc-a23a-457b-b597-bd9f19799f35)
 
+``` C 
+    assign RegWrite = (Op == 7'b0000011 | Op == 7'b0110011) ? 1'b1 :
+                                                              1'b0 ;
+    assign ImmSrc = (Op == 7'b0100011) ? 2'b01 : 
+                    (Op == 7'b1100011) ? 2'b10 :    
+                                         2'b00 ;
+    assign ALUSrc = (Op == 7'b0000011 | Op == 7'b0100011) ? 1'b1 :
+                                                            1'b0 ;
+    assign MemWrite = (Op == 7'b0100011) ? 1'b1 :
+                                           1'b0 ;
+    assign ResultSrc = (Op == 7'b0000011) ? 1'b1 :
+                                            1'b0 ;
+    assign Branch = (Op == 7'b1100011) ? 1'b1 :
+                                         1'b0 ;
+    assign ALUOp = (Op == 7'b0110011) ? 2'b10 :
+                   (Op == 7'b1100011) ? 2'b01 :
+                                        2'b00 ;
+``` 
+
 The main decoder computes most of the outputs from the opcode. It also determines a 2-bit ALUOp signal.When ALUOp is 00 or 01, the ALU should add or subtract, respectively. When ALUOp is 10, the decoder examines the function fields and operand bit to determine the ALUControl. The control signals for each instruction were described as we built the datapath.
 
 ![aludecoder drawio](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/69ea3e24-f84c-41be-9fec-6e0d2fd5a3d0)
 
-
-
+``` C 
+assign ALUControl = (ALUOp == 2'b00) ? 3'b000 :
+                        (ALUOp == 2'b01) ? 3'b001 :
+                        ((ALUOp == 2'b10) & (funct3 == 3'b000) & ({op[5],funct7[5]} == 2'b11)) ? 3'b001 : 
+                        ((ALUOp == 2'b10) & (funct3 == 3'b000) & ({op[5],funct7[5]} != 2'b11)) ? 3'b000 : 
+                        ((ALUOp == 2'b10) & (funct3 == 3'b010)) ? 3'b101 : 
+                        ((ALUOp == 2'b10) & (funct3 == 3'b110)) ? 3'b011 : 
+                        ((ALUOp == 2'b10) & (funct3 == 3'b111)) ? 3'b010 : 
+      					((ALUOp == 2'b10) & (funct3 == 3'b100)) ? 3'b111 : 
+                                                                  3'b000 ;
+```
 

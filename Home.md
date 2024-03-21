@@ -47,6 +47,17 @@ The instruction memory behaves like a combinational circuit, meaning it produces
 
 ![pc drawio (3)](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/13d6ca79-98ea-468e-b91d-a0d1107bed9e)
 
+```C
+  initial begin
+    mem[0] = 32'h0062E233;   //OR     0000_0000_0110_0010_1110_0010_0011_0011   //F3 -110 ->OR   // OR X4,X5,X6
+    mem[1] = 32'h00B67433;   //AND    0000_0000_1011_0110_0111_0100_0011_0011   //F3 -010 ->AND   // AND X8,X12,X11
+    mem[2] = 32'h00B60933;   //ADD    0000_0000_1011_0110_0000_1001_0011_0011   //F3 -000 ->ADD   // ADD X8,X12,X11
+    mem[3] = 32'h41390433;   //SUB    0100_0001_0011_1001_0000_0100_0011_0011   //F3 -000 ->SUB   // SUB X8,X18,X19
+    mem[4] = 32'h015A4433;   //XOR    0000_0001_0101_1010_0100_0100_0011_0011   //F3 -100 ->XOR   // XOR X8,X21,X20
+    mem[5] = 32'h017B2433;   //SLT    0000_0001_0111_1011_0010_0100_0011_0011   //F3 -010 ->SLT   // SLT X8,X23,X22
+  end
+```
+
 # Addressing Register File
 The 32-element × 32-bit register file has two read ports and one write port. The read ports take 5-bit address inputs, A1 and A2, each specifying one of 2 = 32 registers as source 5 operands. They read the 32-bit register values onto read data outputs RD1 and RD2, respectively. The write port takes a 5-bit address input, A3; a 32-bit write data input, WD; a write enable input, WE3; and a clock. If the write enable is 1, the register file writes the data into the specified register on the rising edge of the clock. 
 
@@ -54,6 +65,30 @@ The 32-element × 32-bit register file has two read ports and one write port. Th
 
 ![image](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/65f91492-1344-445c-875f-b9f319755138)
 
+```C
+    always @ (posedge clk)
+    begin
+        if(WE3)
+            Register[A3] <= WD3;
+    end
+
+    assign RD1 = (~rst) ? 32'd0 : Register[A1];
+    assign RD2 = (~rst) ? 32'd0 : Register[A2];
+
+    initial begin
+      Register[5] = 32'h00000005;
+      Register[6] = 32'h00000004;
+      Register[11] = 32'h00000003;
+      Register[12] = 32'h00000002;
+      Register[18] = 32'h00000005;
+      Register[19] = 32'h00000005;
+      Register[20] = 32'h00000008;
+      Register[21] = 32'h00000009;
+      Register[22] = 32'h00000001;
+      Register[23] = 32'h00000002;
+        
+    end
+```
 
 # Passing Operands to ALU
 

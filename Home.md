@@ -88,7 +88,22 @@ The 32-element × 32-bit register file has two read ports and one write port. Th
 
 ![pc drawio (4)](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/1d4f914a-dee4-4822-8bd4-c196f622a0fb)
 
-![image](https://github.com/rakshitharnayak/RISC--V-Processor/assets/73732585/65f91492-1344-445c-875f-b9f319755138)
+Symbolic Name | Number | Usage 
+-- | -- | --
+zero | 0 | Hard-wired zero
+ra | 1 | Return address
+sp | 2 | Stack pointer 
+gp | 3 | Global pointer
+tp | 4 | Thread pointer
+t0 | 5 | Temporary / alternative link register
+t1 - t2 | 6 - 7 | Temporaries
+s0/fp | 8 | Saved registers/Frame pointer
+s1 | 9 | Saved register
+a0-a1 | 10-11 | Functional arguments/Return values
+a2-a7 | 12-17 | Functional arguments
+s2-s11 | 18-27 | Saved registers
+t3-t6 | 28-31 | Temporaries
+
 
 ```C
     always @ (posedge clk)
